@@ -25,7 +25,7 @@ defined('ABSPATH') || exit;
 if (!class_exists(Plugin::class)) {
     class Plugin
     {
-        public const WC_CAMOO_PAY_DB_VERSION = '1.0.1';
+        public const WC_CAMOO_PAY_DB_VERSION = '1.0.2';
 
         public const DEFAULT_TITLE = 'CamooPay for e-commerce';
 
@@ -82,6 +82,8 @@ if (!class_exists(Plugin::class)) {
             require_once ABSPATH . 'wp-admin/includes/plugin.php';
             require_once __DIR__ . '/Install.php';
             require_once __DIR__ . '/admin/Enum/MetaKeysEnum.php';
+            require_once __DIR__ . '/Logger/Logger.php';
+            require_once __DIR__ . '/Media.php';
             // do not register when WooCommerce is not enabled
             if (!is_plugin_active('woocommerce/woocommerce.php')) {
                 wp_admin_notice(
@@ -151,11 +153,10 @@ if (!class_exists(Plugin::class)) {
         public function onInit(): void
         {
             $this->loadGatewayClass();
+            self::$logger->initLogger();
             add_action('rest_api_init', [$this, 'notification_route']);
-            add_action('woocommerce_loaded', [new Media(), 'upload_image_to_media_library']);
             add_filter('woocommerce_payment_gateways', [$this, 'onAddGatewayClass']);
             $this->loadTextDomain();
-            self::$logger->initLogger();
         }
 
         public function notification_route(): void
@@ -213,10 +214,7 @@ if (!class_exists(Plugin::class)) {
 
             include_once dirname(__DIR__) . '/vendor/autoload.php';
             include_once dirname(__DIR__) . '/includes/admin/Enum/MediaEnum.php';
-            include_once dirname(__DIR__) . '/includes/Media.php';
             include_once dirname(__DIR__) . '/includes/Gateway.php';
-
-            require_once __DIR__ . '/Logger/Logger.php';
             self::$logger = new Logger\Logger(self::WC_CAMOO_PAY_GATEWAY_ID, WP_DEBUG);
         }
 
