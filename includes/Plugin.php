@@ -25,9 +25,13 @@ defined('ABSPATH') || exit;
 if (!class_exists(Plugin::class)) {
     class Plugin
     {
-        public const WC_CAMOO_PAY_DB_VERSION = '1.0';
+        public const WC_CAMOO_PAY_DB_VERSION = '1.0.1';
+
+        public const DEFAULT_TITLE = 'CamooPay for e-commerce';
 
         public const WC_CAMOO_PAY_GATEWAY_ID = 'wc_camoo_pay';
+
+        private const DOMAIN_TEXT = 'camoo-pay-for-ecommerce';
 
         protected $id;
 
@@ -91,14 +95,13 @@ if (!class_exists(Plugin::class)) {
             }
             register_activation_hook($this->pluginPath, [Install::class, 'install']);
 
-            add_filter('woocommerce_payment_gateways', [$this, 'onAddGatewayClass']);
             add_filter(
                 'plugin_action_links_' . plugin_basename($this->pluginPath),
                 [$this, 'onPluginActionLinks'],
                 1,
                 1
             );
-            add_action('plugins_loaded', [$this, 'onInit']);
+            add_action('plugins_loaded', [$this, 'onInit'], 0);
             add_action('wp_enqueue_scripts', [__CLASS__, 'enqueue_block_camoo_pay_css_scripts']);
             register_deactivation_hook($this->pluginPath, [$this, 'route_status_plugin_deactivate']);
 
@@ -150,6 +153,9 @@ if (!class_exists(Plugin::class)) {
             $this->loadGatewayClass();
             add_action('rest_api_init', [$this, 'notification_route']);
             add_action('woocommerce_loaded', [new Media(), 'upload_image_to_media_library']);
+            add_filter('woocommerce_payment_gateways', [$this, 'onAddGatewayClass']);
+            $this->loadTextDomain();
+            self::$logger->initLogger();
         }
 
         public function notification_route(): void
@@ -211,7 +217,16 @@ if (!class_exists(Plugin::class)) {
             include_once dirname(__DIR__) . '/includes/Gateway.php';
 
             require_once __DIR__ . '/Logger/Logger.php';
-            self::$logger = new Logger\Logger('camoo-pay-for-ecommerce', true);
+            self::$logger = new Logger\Logger(self::WC_CAMOO_PAY_GATEWAY_ID, WP_DEBUG);
+        }
+
+        public function loadTextDomain(): void
+        {
+            load_plugin_textdomain(
+                self::DOMAIN_TEXT,
+                false,
+                dirname(plugin_basename(__DIR__)) . '/includes/languages'
+            );
         }
 
         public static function get_webhook_url($endpoint): string

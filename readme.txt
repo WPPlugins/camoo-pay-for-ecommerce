@@ -3,7 +3,7 @@ Contributors: camoo
 Tags: Mobile Money, e-Commerce, Cameroon, MTN, Orange
 Requires Plugins: woocommerce
 Tested up to: 6.7.1
-Stable tag: 1.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -57,7 +57,7 @@ This plugin is a FREE download.
 2. Search for "CamooPay."
 3. Install the plugin by pressing the "Install" button.
 4. Activate the plugin by pressing the "Activate" button.
-5. Open the settings page for e-Commerce and click the "Payments" tab.
+5. Go to WooCommerce, click on settings and select the "Payments" tab.
 6. Click on the line for "CamooPay for e-commerce Payment."
 7. Configure your CamooPay for e-commerce Gateway settings.
 
@@ -87,6 +87,8 @@ More details can be found on the [documentation website](https://www.camoo.cm)
 N/A
 
 == Changelog ==
+= 1.0.1: February 09, 2025 =
+* tweak: Ensure custom translations are loaded correctly
 
 = 1.0: January 09, 2025 =
 * Start plugin
