@@ -15,4 +15,6 @@ enum Status: string
     case ERRORED = 'ERRORED';
     case PENDING = 'PENDING';
     case SUCCESS = 'SUCCESS';
+
+    case UNDERINVESTIGATION = 'UNDERINVESTIGATION';
 }
