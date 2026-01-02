@@ -220,6 +220,6 @@
             "install-path": "../psr/http-message"
         }
     ],
-    "dev": false,
+    "dev": true,
     "dev-package-names": []
 }
