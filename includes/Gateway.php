@@ -441,7 +441,7 @@ class WC_CamooPay_Gateway extends WC_Payment_Gateway
         }
 
         // Show only while waiting for Mobile Money confirmation
-        if (in_array($order->get_status(), ['pending', 'on-hold'], true)) {
+        if (in_array($order->get_status(), ['pending', 'on-hold', 'processing'], true)) {
             echo '<p class="woocommerce-info">';
             echo esc_html__(
                 'Awaiting CamooPay payment confirmation',
