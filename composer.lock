@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "bd8f666cf79961357ab7d7cf03fcf4cb",
+    "content-hash": "e18eeca730d26efacde33dfd38c1e230",
     "packages": [
         {
             "name": "camoo/curl-http-client",
@@ -118,16 +118,16 @@
         },
         {
             "name": "camoo/payment-api",
-            "version": "1.0.2",
+            "version": "1.0.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/camoo/payment-api.git",
-                "reference": "ff954744efa623ac6cb31f9e574f07ad824c9492"
+                "reference": "dc0dbcdc78482adb3a6a755ea17560bca0adff2c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/camoo/payment-api/zipball/ff954744efa623ac6cb31f9e574f07ad824c9492",
-                "reference": "ff954744efa623ac6cb31f9e574f07ad824c9492",
+                "url": "https://api.github.com/repos/camoo/payment-api/zipball/dc0dbcdc78482adb3a6a755ea17560bca0adff2c",
+                "reference": "dc0dbcdc78482adb3a6a755ea17560bca0adff2c",
                 "shasum": ""
             },
             "require": {
@@ -156,9 +156,9 @@
             "description": "CAMOO Payment API",
             "support": {
                 "issues": "https://github.com/camoo/payment-api/issues",
-                "source": "https://github.com/camoo/payment-api/tree/1.0.2"
+                "source": "https://github.com/camoo/payment-api/tree/1.0.4"
             },
-            "time": "2025-01-22T22:53:03+00:00"
+            "time": "2026-12-02T14:11:12+00:00"
         },
         {
             "name": "psr/http-message",
@@ -217,12 +217,12 @@
     "packages-dev": [],
     "aliases": [],
     "minimum-stability": "dev",
-    "stability-flags": [],
+    "stability-flags": {},
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {
         "php": ">=8.1"
     },
-    "platform-dev": [],
-    "plugin-api-version": "2.3.0"
+    "platform-dev": {},
+    "plugin-api-version": "2.9.0"
 }

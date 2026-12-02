@@ -118,17 +118,17 @@
         },
         {
             "name": "camoo/payment-api",
-            "version": "1.0.2",
-            "version_normalized": "1.0.2.0",
+            "version": "1.0.4",
+            "version_normalized": "1.0.4.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/camoo/payment-api.git",
-                "reference": "ff954744efa623ac6cb31f9e574f07ad824c9492"
+                "reference": "dc0dbcdc78482adb3a6a755ea17560bca0adff2c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/camoo/payment-api/zipball/ff954744efa623ac6cb31f9e574f07ad824c9492",
-                "reference": "ff954744efa623ac6cb31f9e574f07ad824c9492",
+                "url": "https://api.github.com/repos/camoo/payment-api/zipball/dc0dbcdc78482adb3a6a755ea17560bca0adff2c",
+                "reference": "dc0dbcdc78482adb3a6a755ea17560bca0adff2c",
                 "shasum": ""
             },
             "require": {
@@ -138,7 +138,7 @@
             "require-dev": {
                 "phpunit/phpunit": "^11"
             },
-            "time": "2025-01-22T22:53:03+00:00",
+            "time": "2026-12-02T14:11:12+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -159,7 +159,7 @@
             "description": "CAMOO Payment API",
             "support": {
                 "issues": "https://github.com/camoo/payment-api/issues",
-                "source": "https://github.com/camoo/payment-api/tree/1.0.2"
+                "source": "https://github.com/camoo/payment-api/tree/1.0.4"
             },
             "install-path": "../camoo/payment-api"
         },
@@ -220,6 +220,6 @@
             "install-path": "../psr/http-message"
         }
     ],
-    "dev": true,
+    "dev": false,
     "dev-package-names": []
 }

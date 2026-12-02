@@ -4,38 +4,38 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInite0002c444cd1d3f34e0ac4c41fab30c2
+class ComposerStaticInite18eeca730d26efacde33dfd38c1e230
 {
     public static $prefixLengthsPsr4 = array (
-        'P' => 
+        'P' =>
         array (
             'Psr\\Http\\Message\\' => 17,
         ),
-        'C' => 
+        'C' =>
         array (
             'Camoo\\Payment\\' => 14,
             'Camoo\\Http\\Curl\\' => 16,
         ),
-        'B' => 
+        'B' =>
         array (
             'BFunky\\HttpParser\\' => 18,
         ),
     );
 
     public static $prefixDirsPsr4 = array (
-        'Psr\\Http\\Message\\' => 
+        'Psr\\Http\\Message\\' =>
         array (
             0 => __DIR__ . '/..' . '/psr/http-message/src',
         ),
-        'Camoo\\Payment\\' => 
+        'Camoo\\Payment\\' =>
         array (
             0 => __DIR__ . '/..' . '/camoo/payment-api/src',
         ),
-        'Camoo\\Http\\Curl\\' => 
+        'Camoo\\Http\\Curl\\' =>
         array (
             0 => __DIR__ . '/..' . '/camoo/curl-http-client/src',
         ),
-        'BFunky\\HttpParser\\' => 
+        'BFunky\\HttpParser\\' =>
         array (
             0 => __DIR__ . '/..' . '/camoo/http-header-parser/src',
         ),
@@ -48,9 +48,9 @@ class ComposerStaticInite0002c444cd1d3f34e0ac4c41fab30c2
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInite0002c444cd1d3f34e0ac4c41fab30c2::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInite0002c444cd1d3f34e0ac4c41fab30c2::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInite0002c444cd1d3f34e0ac4c41fab30c2::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInite18eeca730d26efacde33dfd38c1e230::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInite18eeca730d26efacde33dfd38c1e230::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInite18eeca730d26efacde33dfd38c1e230::$classMap;
 
         }, null, ClassLoader::class);
     }

@@ -13,8 +13,8 @@ enum Status: string
     case FAILED = 'FAILED';
     case CANCELED = 'CANCELED';
     case ERRORED = 'ERRORED';
-    case PENDING = 'PENDING';
     case SUCCESS = 'SUCCESS';
+    case PENDING = 'PENDING';
 
     case UNDERINVESTIGATION = 'UNDERINVESTIGATION';
 }
